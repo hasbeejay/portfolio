@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haseeb Jalil | ALTIS Project Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bgPrimary: 'var(--bg-primary)',
+                        bgSecondary: 'var(--bg-secondary)',
+                        textPrimary: 'var(--text-primary)',
+                        textSecondary: 'var(--text-secondary)',
+                        textMuted: 'var(--text-muted)',
+                        borderColor: 'var(--border-color)',
+                        apple: {
+                            blue: '#0071E3',
+                            purple: '#8624E1',
+                            neonPurple: '#A855F7',
+                            neonBlue: '#3B82F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['var(--font-sans)', 'sans-serif'],
+                        mono: ['var(--font-mono)', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-bgPrimary text-textPrimary selection:bg-purple-500/30 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 transition-colors duration-500">
+    <div id="canvas-container" class="fixed inset-0 w-full h-full"></div>
+
+    <div class="w-full max-w-5xl mac-window relative z-10 flex flex-col h-[90vh] sm:h-[80vh]">
+        <div class="mac-header border-b border-borderColor">
+            <div class="traffic-lights">
+                <a href="../index.html" class="traffic-light close" title="Close Window (Go Back)"></a>
+                <span class="traffic-light minimize"></span>
+                <span class="traffic-light maximize"></span>
+            </div>
+            <span class="mac-title">altis_details.html</span>
+            
+            <div class="absolute right-4 flex items-center gap-4">
+                <button id="theme-toggle-btn"
+                        aria-label="Toggle light / dark theme"
+                        style="width:52px;height:28px;border-radius:999px;border:1.5px solid rgba(128,128,128,0.3);background:rgba(128,128,128,0.15);position:relative;cursor:pointer;flex-shrink:0;transition:background 0.3s;">
+                    <span class="switch-knob"
+                          style="width:22px;height:22px;border-radius:50%;background:#a855f7;position:absolute;top:2px;left:2px;display:flex;align-items:center;justify-content:center;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);">
+                        <i class="fa-solid fa-moon" style="font-size:10px;color:#fff;"></i>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex flex-1 overflow-hidden flex-col md:flex-row">
+            <div class="w-full md:w-60 bg-textPrimary/[0.01] border-b md:border-b-0 md:border-r border-borderColor p-4 flex flex-row md:flex-col gap-1 shrink-0 overflow-x-auto md:overflow-x-visible md:overflow-y-auto">
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-purple-500 bg-textPrimary/[0.04]" data-tab="overview">
+                    <i class="fa-solid fa-circle-info w-4"></i> Overview
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="tech">
+                    <i class="fa-solid fa-microchip w-4"></i> Tech Stack
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="schema">
+                    <i class="fa-solid fa-database w-4"></i> Relational Design
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="code">
+                    <i class="fa-solid fa-terminal w-4"></i> Git Logs
+                </button>
+                
+                <a href="../index.html" class="hidden md:flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-textSecondary hover:text-textPrimary transition-all mt-auto border-t border-borderColor pt-4">
+                    <i class="fa-solid fa-house"></i> Return Home
+                </a>
+            </div>
+
+            <div class="flex-1 p-6 md:p-10 overflow-y-auto bg-bgSecondary/10">
+                <!-- Tab: Overview -->
+                <div id="tab-overview" class="tab-content space-y-6">
+                    <div>
+                        <span class="text-xs font-mono text-purple-500 uppercase tracking-widest">Academic Admin</span>
+                        <h2 class="text-4xl font-extrabold tracking-tight text-textPrimary mt-1">🏫 ALTIS Campus Portal</h2>
+                    </div>
+                    <p class="text-textSecondary leading-relaxed">
+                        ALTIS (AIR Learning & Training Information System) is a comprehensive university campus management solution. It organizes complex administrative processes into simplified roles, providing coordinators, faculty members, and enrolled students with tailored data view panels.
+                    </p>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <h5 class="font-bold text-textPrimary text-sm mb-1">Coordinators</h5>
+                            <p class="text-[11px] text-textSecondary leading-relaxed">Allocates teachers, outlines standard curricula, and manages course lists.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <h5 class="font-bold text-textPrimary text-sm mb-1">Teachers</h5>
+                            <p class="text-[11px] text-textSecondary leading-relaxed">Records grades, tracks attendance, and shares study resources.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <h5 class="font-bold text-textPrimary text-sm mb-1">Students</h5>
+                            <p class="text-[11px] text-textSecondary leading-relaxed">Registers for courses, views semester GPAs, and monitors notices.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Tech Stack -->
+                <div id="tab-tech" class="tab-content hidden space-y-6">
+                    <h3 class="text-2xl font-bold text-textPrimary">Technology Stack</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <div class="text-xl text-indigo-500 mt-1"><i class="fa-solid fa-code"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-textPrimary">ASP.NET Core & C#</h4>
+                                <p class="text-xs text-textSecondary mt-1">Implements backend API controllers, authorization gates, and page routing layouts.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <div class="text-xl text-indigo-500 mt-1"><i class="fa-solid fa-database"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-textPrimary">SQL Server & SSMS</h4>
+                                <p class="text-xs text-textSecondary mt-1">Houses high-security tables with primary keys, indexes, and relationship maps for courses and users.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Relational Design -->
+                <div id="tab-schema" class="tab-content hidden space-y-6">
+                    <h3 class="text-2xl font-bold text-textPrimary">Relational Schema Integrity</h3>
+                    <p class="text-textSecondary leading-relaxed">
+                        To maintain academic data accuracy, ALTIS enforces strict schema boundaries designed in SSMS:
+                    </p>
+                    <div class="p-6 rounded-2xl border border-borderColor bg-textPrimary/[0.02] font-mono text-xs space-y-3.5 text-textSecondary">
+                        <div><strong class="text-indigo-400">Cascading Triggers:</strong> Automatically handles cascading deletes across enrollment lists if a student file changes.</div>
+                        <div><strong class="text-indigo-400">Stored Procedures:</strong> Executes transactional functions calculating student CGPAs based on course credit hours and weights.</div>
+                        <div><strong class="text-indigo-400">Recursive Relationships:</strong> Models prerequisite courses, mapping required preparatory subjects prior to class registrations.</div>
+                    </div>
+                </div>
+
+                <!-- Tab: Code -->
+                <div id="tab-code" class="tab-content hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-textPrimary">Simulated Git Logs</h3>
+                        <span class="text-xs font-mono text-textMuted">Branch: main</span>
+                    </div>
+                    <div class="space-y-4 font-mono text-xs text-textSecondary">
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.02]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-indigo-500 font-bold">commit d89e211a</span>
+                                <span class="text-textMuted">2026-06-18</span>
+                            </div>
+                            <p class="text-textPrimary font-semibold">feat: integrate CGPA calculation procedures</p>
+                            <p class="text-textMuted mt-1">Added stored SQL scripts inside SSMS database layers to aggregate student records.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.02]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-indigo-500 font-bold">commit 02fbca90</span>
+                                <span class="text-textMuted">2026-06-05</span>
+                            </div>
+                            <p class="text-textPrimary font-semibold">feat: map core EERD entities and tables</p>
+                            <p class="text-textMuted mt-1">Configured relational foreign key constraints across student, faculty, and notices databases.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('text-purple-500', 'bg-textPrimary/[0.04]');
+                        t.classList.add('text-textSecondary', 'hover:text-textPrimary', 'hover:bg-textPrimary/[0.02]');
+                    });
+                    tab.classList.add('text-purple-500', 'bg-textPrimary/[0.04]');
+                    tab.classList.remove('text-textSecondary', 'hover:text-textPrimary', 'hover:bg-textPrimary/[0.02]');
+
+                    contents.forEach(c => c.classList.add('hidden'));
+                    document.getElementById(`tab-${tab.dataset.tab}`).classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark bg-black">
+<html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haseeb Jalil | Design & Systems</title>
+    <title>Haseeb Jalil | Portfolio</title>
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,6 +13,12 @@
             theme: {
                 extend: {
                     colors: {
+                        bgPrimary: 'var(--bg-primary)',
+                        bgSecondary: 'var(--bg-secondary)',
+                        textPrimary: 'var(--text-primary)',
+                        textSecondary: 'var(--text-secondary)',
+                        textMuted: 'var(--text-muted)',
+                        borderColor: 'var(--border-color)',
                         apple: {
                             dark: '#000000',
                             gray: '#1D1D1F',
@@ -23,126 +30,75 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
+                        sans: ['var(--font-sans)', 'sans-serif'],
+                        mono: ['var(--font-mono)', 'monospace']
                     }
                 }
             }
         }
     </script>
-    <!-- Fonts -->
+    
+    <!-- Google Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
     
     <!-- Three.js & GSAP CDNs -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    
-    <style>
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background-color: #000;
-            overflow-x: hidden;
-        }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #000;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #222;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #333;
-        }
-
-        .gradient-title {
-            background: linear-gradient(135deg, #FFF 30%, #A855F7 70%, #3B82F6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .text-glow {
-            text-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
-        }
-
-        .glass-card {
-            background: rgba(29, 29, 31, 0.5);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: border-color 0.3s, background-color 0.3s, transform 0.5s;
-        }
-
-        .glass-card:hover {
-            border-color: rgba(168, 85, 247, 0.3);
-            background: rgba(29, 29, 31, 0.75);
-        }
-
-        /* Apple style indicator */
-        .apple-pill {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-        }
-
-        #canvas-container {
-            pointer-events: none; /* Let clicks pass through to content */
-            z-index: 5;
-        }
-
-        /* Scroll reveal initial states */
-        .reveal-up {
-            opacity: 0;
-            transform: translateY(40px);
-        }
-    </style>
 </head>
-<body class="text-white selection:bg-purple-500/30 selection:text-white">
+<body class="bg-bgPrimary text-textPrimary selection:bg-purple-500/30 selection:text-textPrimary">
 
-    <!-- 3D Interactive Canvas Container (Fixed in Background/Middleground) -->
+    <!-- 3D Interactive Canvas Container — fixed, z-index managed in CSS -->
     <div id="canvas-container" class="fixed inset-0 w-full h-full"></div>
 
     <!-- Sticky Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/60 border-b border-white/5">
+    <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-bgPrimary/60 border-b border-borderColor transition-colors duration-500">
         <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="text-lg font-bold tracking-tight flex items-center gap-2 font-mono">
                 <span class="text-blue-500 font-bold">&lt;</span>
                 <span class="hover:text-purple-400 transition-colors">hasbeejay</span>
                 <span class="text-purple-500 font-bold">/&gt;</span>
             </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                <a href="#hero" class="hover:text-white transition-colors">Core</a>
-                <a href="#about" class="hover:text-white transition-colors">Identity</a>
-                <a href="#skills" class="hover:text-white transition-colors">Stack</a>
-                <a href="#projects" class="hover:text-white transition-colors">Systems</a>
-                <a href="#contact" class="hover:text-white transition-colors">Connect</a>
+            
+            <nav class="hidden md:flex items-center gap-2 text-sm font-medium">
+                <a href="#hero" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-bgPrimary bg-textPrimary hover:opacity-90 rounded-full transition-all duration-300"><i class="fa-solid fa-house"></i> Core</a>
+                <a href="#about" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-bgPrimary bg-textPrimary hover:opacity-90 rounded-full transition-all duration-300"><i class="fa-solid fa-user"></i> Identity</a>
+                <a href="#skills" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-bgPrimary bg-textPrimary hover:opacity-90 rounded-full transition-all duration-300"><i class="fa-solid fa-code"></i> Stack</a>
+                <a href="#projects" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-bgPrimary bg-textPrimary hover:opacity-90 rounded-full transition-all duration-300"><i class="fa-solid fa-briefcase"></i> Systems</a>
+                <a href="#contact" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-bgPrimary bg-textPrimary hover:opacity-90 rounded-full transition-all duration-300"><i class="fa-solid fa-envelope"></i> Connect</a>
             </nav>
-            <div class="flex items-center gap-4">
-                <a href="mailto:hasbeejayleo@gmail.com" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-black bg-white hover:bg-slate-200 rounded-full transition-all duration-300">
-                    <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> Connect
-                </a>
-                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white text-xl">
+            
+            <div class="flex items-center gap-3">
+                <!-- Theme toggle button -->
+                <button id="theme-toggle-btn"
+                        aria-label="Toggle light / dark theme"
+                        style="width:52px;height:28px;border-radius:999px;border:1.5px solid rgba(128,128,128,0.3);background:rgba(128,128,128,0.15);position:relative;cursor:pointer;flex-shrink:0;transition:background 0.3s;">
+                    <span class="switch-knob"
+                          style="width:22px;height:22px;border-radius:50%;background:#a855f7;position:absolute;top:2px;left:2px;display:flex;align-items:center;justify-content:center;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);">
+                        <i class="fa-solid fa-moon" style="font-size:10px;color:#fff;"></i>
+                    </span>
+                </button>
+
+                <button id="mobile-menu-btn" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-textPrimary text-bgPrimary hover:opacity-90 text-xl transition-all duration-300">
                     <i class="fa-solid fa-bars-staggered"></i>
                 </button>
             </div>
         </div>
+        
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-white/10 px-6 py-6 flex flex-col gap-5 absolute top-16 left-0 w-full">
-            <a href="#hero" class="mobile-link text-lg text-slate-300 hover:text-white py-1">Core</a>
-            <a href="#about" class="mobile-link text-lg text-slate-300 hover:text-white py-1">Identity</a>
-            <a href="#skills" class="mobile-link text-lg text-slate-300 hover:text-white py-1">Stack</a>
-            <a href="#projects" class="mobile-link text-lg text-slate-300 hover:text-white py-1">Systems</a>
-            <a href="#contact" class="mobile-link text-lg text-slate-300 hover:text-white py-1">Connect</a>
-            <a href="mailto:hasbeejayleo@gmail.com" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-black bg-white rounded-full transition-all mt-3">
+        <div id="mobile-menu" class="hidden md:hidden bg-bgSecondary/95 border-b border-borderColor px-6 py-6 flex flex-col gap-5 absolute top-16 left-0 w-full">
+            <a href="#hero" class="mobile-link text-lg text-textSecondary hover:text-textPrimary py-1 flex items-center gap-2"><i class="fa-solid fa-house"></i> Core</a>
+            <a href="#about" class="mobile-link text-lg text-textSecondary hover:text-textPrimary py-1 flex items-center gap-2"><i class="fa-solid fa-user"></i> Identity</a>
+            <a href="#skills" class="mobile-link text-lg text-textSecondary hover:text-textPrimary py-1 flex items-center gap-2"><i class="fa-solid fa-code"></i> Stack</a>
+            <a href="#projects" class="mobile-link text-lg text-textSecondary hover:text-textPrimary py-1 flex items-center gap-2"><i class="fa-solid fa-briefcase"></i> Systems</a>
+            <a href="#contact" class="mobile-link text-lg text-textSecondary hover:text-textPrimary py-1 flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Connect</a>
+            <a href="mailto:hasbeejayleo@gmail.com" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-bgPrimary bg-textPrimary rounded-full transition-all mt-3">
                 <i class="fa-solid fa-envelope"></i> Get In Touch
             </a>
         </div>
@@ -151,11 +107,11 @@
     <!-- Global Progress Bar -->
     <div class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 z-50 w-0" id="progress-bar"></div>
 
-    <!-- Hero Section (Apple-style interactive showcase) -->
+    <!-- Hero Section -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 w-full text-center relative z-10 flex flex-col items-center">
             
-            <div class="apple-pill px-4 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase text-slate-400 mb-6 inline-flex items-center gap-2 animate-bounce">
+            <div class="apple-pill px-4 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase mb-6 inline-flex items-center gap-2 animate-bounce">
                 <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
                 Interactive 3D Workspace Active
             </div>
@@ -164,43 +120,40 @@
                 <span class="gradient-title block">Haseeb Jalil</span>
             </h1>
             
-            <p class="text-xl sm:text-2xl md:text-3xl font-light text-slate-400 max-w-3xl leading-relaxed mb-10 reveal-up" id="hero-subtitle">
-                Designing <span class="text-white font-medium">Robust Systems</span>, solving complex problems, and shipping scalable ideas.
+            <p class="text-xl sm:text-2xl md:text-3xl font-light text-textSecondary max-w-3xl leading-relaxed mb-10 reveal-up" id="hero-subtitle">
+                Designing <span class="text-textPrimary font-medium">Robust Systems</span>, solving complex problems, and shipping scalable ideas.
             </p>
 
             <div class="flex flex-wrap gap-4 justify-center reveal-up" id="hero-cta">
-                <a href="#about" class="px-8 py-4 bg-white text-black hover:bg-slate-200 font-semibold rounded-full shadow-lg transition-all duration-300 flex items-center gap-2 group">
+                <a href="#about" class="px-8 py-4 bg-textPrimary text-bgPrimary hover:opacity-90 font-semibold rounded-full shadow-lg transition-all duration-300 flex items-center gap-2 group">
                     Enter Journey 
                     <i class="fa-solid fa-arrow-down transition-transform group-hover:translate-y-1"></i>
                 </a>
-                <a href="#projects" class="px-8 py-4 bg-white/10 hover:bg-white/15 border border-white/15 rounded-full font-semibold transition-all duration-300">
+                <a href="#projects" class="px-8 py-4 bg-textPrimary/10 hover:bg-textPrimary/15 border border-borderColor rounded-full font-semibold transition-all duration-300">
                     Explore Systems
                 </a>
             </div>
 
-            <!-- Side instructions for 3D interaction -->
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-slate-500 text-xs font-mono tracking-widest uppercase flex flex-col items-center gap-2">
+            <!-- Parallax Instructions -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-textMuted text-xs font-mono tracking-widest uppercase flex flex-col items-center gap-2">
                 <span>Move mouse to tilt core</span>
-                <div class="w-5 h-8 border-2 border-slate-700 rounded-full flex justify-center p-1">
-                    <div class="w-1 h-2 bg-slate-500 rounded-full animate-ping"></div>
+                <div class="w-5 h-8 border-2 border-borderColor rounded-full flex justify-center p-1">
+                    <div class="w-1 h-2 bg-textSecondary rounded-full animate-ping"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section Divider with Scroll Trigger Animation -->
-    <div id="trigger-1" class="h-10"></div>
-
-    <!-- Identity / About Section (Apple style cards grid) -->
-    <section id="about" class="py-32 relative z-10 bg-black">
+    <!-- Identity / About Section -->
+    <section id="about" class="py-32 relative z-10 bg-bgPrimary transition-colors duration-500">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-3xl mb-24">
+            <div class="max-w-3xl mb-20">
                 <h3 class="text-purple-500 text-sm font-bold tracking-widest uppercase mb-4 code-font">01 // Identity</h3>
-                <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mb-6 reveal-up">
+                <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-textPrimary mb-6 reveal-up">
                     Engineering reliable solutions.
                 </h2>
-                <p class="text-lg text-slate-400 leading-relaxed reveal-up">
-                    I am a Computer Science student at Air University. My development philosophy is rooted in structural integrity, object-oriented purity, and responsive data flows. Here is a high-level breakdown of my workflow paradigm:
+                <p class="text-lg text-textSecondary leading-relaxed reveal-up">
+                    I am a Software Engineering student at Air University. My development philosophy is rooted in structural integrity, object-oriented purity, and responsive data flows. Here is a high-level breakdown of my workflow paradigm:
                 </p>
             </div>
 
@@ -212,9 +165,9 @@
                         <i class="fa-solid fa-cubes"></i>
                     </div>
                     <div>
-                        <h3 class="text-2xl font-bold mb-4 text-white">The "Case-First" Architecture</h3>
-                        <p class="text-slate-400 leading-relaxed max-w-2xl">
-                            Whether creating judicial platforms like <strong class="text-white">LawFlow</strong> or real-time networks like <strong class="text-white">NexaLAN</strong>, I prioritize modeling applications around their central entities. This keeps dependencies clean, decoupling database storage from business and visual presentation layers.
+                        <h3 class="text-2xl font-bold mb-4 text-textPrimary">The "Case-First" Architecture</h3>
+                        <p class="text-textSecondary leading-relaxed max-w-2xl">
+                            Whether creating judicial platforms like <strong class="text-textPrimary">LawFlow</strong> or real-time networks like <strong class="text-textPrimary">NexaLAN</strong>, I prioritize modeling applications around their central entities. This keeps dependencies clean, decoupling database storage from business logic and visual layers.
                         </p>
                     </div>
                     <div class="text-xs font-mono tracking-wider uppercase text-purple-400 mt-4">
@@ -222,228 +175,503 @@
                     </div>
                 </div>
 
-                <!-- Small Card: Stats / Quick Identity -->
-                <div class="md:col-span-4 bg-gradient-to-br from-purple-900/30 to-blue-900/20 border border-white/10 p-8 rounded-3xl flex flex-col justify-between h-[400px] reveal-up">
+                <!-- Small Card: Academic Log -->
+                <div class="md:col-span-4 bg-gradient-to-br from-purple-500/10 to-blue-500/10 border border-borderColor p-8 rounded-3xl flex flex-col justify-between h-[400px] reveal-up">
                     <div>
-                        <span class="text-xs font-mono text-slate-500 tracking-wider">ACADEMIC LOGS</span>
+                        <span class="text-xs font-mono text-textMuted tracking-wider">ACADEMIC LOGS</span>
                         <div class="mt-6 space-y-4">
                             <div>
-                                <h4 class="text-sm text-slate-500">Institution</h4>
-                                <p class="text-lg font-semibold text-white">Air University</p>
+                                <h4 class="text-xs text-textMuted uppercase font-mono">Institution</h4>
+                                <p class="text-lg font-semibold text-textPrimary">Air University</p>
                             </div>
                             <div>
-                                <h4 class="text-sm text-slate-500">Department</h4>
-                                <p class="text-lg font-semibold text-white">Computer Science</p>
+                                <h4 class="text-xs text-textMuted uppercase font-mono">Department</h4>
+                                <p class="text-lg font-semibold text-textPrimary">Computer Science</p>
                             </div>
                             <div>
-                                <h4 class="text-sm text-slate-500">Credentials</h4>
-                                <p class="text-sm font-mono text-purple-400 bg-purple-500/10 border border-purple-500/20 px-2 py-1.5 rounded inline-block mt-1">Student ID: 241908</p>
+                                <h4 class="text-xs text-textMuted uppercase font-mono">Domain</h4>
+                                <p class="text-sm font-mono text-purple-500 bg-purple-500/10 border border-purple-500/20 px-2.5 py-1.5 rounded inline-block mt-1">Software Engineering</p>
                             </div>
                         </div>
                     </div>
-                    <div class="text-xs font-mono text-slate-400 flex items-center gap-2">
-                        <i class="fa-solid fa-shield-halved text-emerald-400"></i> Verification Complete
+                    <div class="text-xs font-mono text-textMuted flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-emerald-500"></i> Verification Complete
                     </div>
                 </div>
 
-                <!-- Small Card 2: Low level performance -->
+                <!-- Small Card: OOP -->
                 <div class="md:col-span-4 glass-card p-8 rounded-3xl flex flex-col justify-between h-[350px] reveal-up">
                     <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl border border-blue-500/20">
                         <i class="fa-solid fa-terminal"></i>
                     </div>
                     <div>
-                        <h3 class="text-xl font-bold mb-2 text-white">OOP & Low-Level</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            With a strong foundation in C++, I have engineered memory-secure note managers and structured compilation pipelines using local makefiles.
+                        <h3 class="text-xl font-bold mb-2 text-textPrimary">OOP & Low-Level</h3>
+                        <p class="text-textSecondary text-sm leading-relaxed">
+                            With a strong foundation in C++ and Java, I have engineered memory-secure note organizers and structured compilation pipelines using custom makefiles.
                         </p>
                     </div>
-                    <span class="text-xs font-mono text-slate-500 uppercase">Memory Optimization</span>
+                    <span class="text-xs font-mono text-textMuted uppercase">Memory Optimization</span>
                 </div>
 
-                <!-- Large Card 2: Real-time workflows -->
+                <!-- Large Card: Real-time -->
                 <div class="md:col-span-8 glass-card p-8 md:p-12 rounded-3xl flex flex-col justify-between h-[350px] reveal-up">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl border border-emerald-500/20">
                         <i class="fa-solid fa-wave-square"></i>
                     </div>
                     <div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Real-Time Networking</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            I specialize in integrating low-latency push notifications and live chats. Utilizing technology like SignalR, my platforms process state synchronization effortlessly across localized networks and SaaS infrastructure.
+                        <h3 class="text-2xl font-bold mb-3 text-textPrimary">Real-Time Networking</h3>
+                        <p class="text-textSecondary text-sm leading-relaxed">
+                            I specialize in integrating low-latency sync hubs and real-time alerts. Utilizing technologies like SignalR and web sockets, my platforms sync data effortlessly across local networks and cloud infrastructure.
                         </p>
                     </div>
-                    <span class="text-xs font-mono text-slate-500 uppercase">Real-Time Event Fanning</span>
+                    <span class="text-xs font-mono text-textMuted uppercase">Real-Time Event Orchestration</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Core Competencies Section -->
+    <!-- Core Competencies Section — intentionally transparent so 3D canvas shows through -->
     <section id="skills" class="py-32 relative z-10">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-3xl mb-24">
+            <div class="max-w-3xl mb-20">
                 <h3 class="text-blue-500 text-sm font-bold tracking-widest uppercase mb-4 code-font">02 // Stack</h3>
-                <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mb-6 reveal-up">
+                <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-textPrimary mb-6 reveal-up">
                     Forged in Modern Technologies.
                 </h2>
-                <p class="text-lg text-slate-400 reveal-up">
-                    My stack is carefully chosen for enterprise stability, lightning-fast response times, and maximum structural coherence.
+                <p class="text-lg text-textSecondary reveal-up">
+                    Hover over the cards below to preview my expertise. Hover glow effects reflect the signature colors of each technology stack.
                 </p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Langs & Backend -->
-                <div class="glass-card p-8 rounded-3xl reveal-up">
-                    <div class="text-3xl text-blue-500 mb-6"><i class="fa-solid fa-code-branch"></i></div>
-                    <h3 class="text-xl font-bold mb-4 text-white">Architectures & Engines</h3>
-                    <ul class="space-y-3.5 text-sm text-slate-400">
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> .NET 10 & C#</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Blazor Interactive Server</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> SignalR Real-Time Hubs</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> C++ Object-Oriented Frameworks</li>
-                    </ul>
+            <!-- Outclass Skills Grid with Glowing Hover Effects & Vector SVGs -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- C++ -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(0, 89, 156, 0.45);">
+                    <div class="skill-icon-wrapper text-blue-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10S2 17.52 2 12zm10.74-5.28c-1.34 0-2.51.58-3.34 1.5l2.67 2.68c.2-.33.45-.63.78-.63.74 0 1.28.6 1.28 1.28v.9c-.3.26-.6.44-.9.44-.72 0-1.28-.54-1.28-1.26l-2.73-2.73c-.92.83-1.5 2-1.5 3.34C7.72 15.08 10.14 17 13.1 17c2.3 0 4.14-1.12 4.9-2.78l-2.6-.9c-.43.76-1.17 1.18-2.3 1.18-1.5 0-2.48-.96-2.56-2.28h7.94v-.96c0-3.32-2.18-5.54-5.74-5.54z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">C++ Programming</span>
                 </div>
 
-                <!-- Database systems -->
-                <div class="glass-card p-8 rounded-3xl reveal-up">
-                    <div class="text-3xl text-purple-500 mb-6"><i class="fa-solid fa-database"></i></div>
-                    <h3 class="text-xl font-bold mb-4 text-white">Database Technologies</h3>
-                    <ul class="space-y-3.5 text-sm text-slate-400">
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> SQL Server & SSMS</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Entity Framework Core 10</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Supabase (PostgreSQL)</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> SQLite (Embedded local files)</li>
-                    </ul>
+                <!-- C# -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(147, 51, 234, 0.45);">
+                    <div class="skill-icon-wrapper text-purple-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M24 0v24H0V0h24z" fill="none"/>
+                            <path d="M12.18 5.18c-3.87 0-7 3.13-7 7s3.13 7 7 7c2.47 0 4.63-1.28 5.87-3.2l-2.34-1.35c-.71 1.09-1.95 1.8-3.53 1.8-2.21 0-4-1.79-4-4s1.79-4 4-4c1.58 0 2.82.71 3.53 1.8l2.34-1.35c-1.24-1.92-3.4-3.2-5.87-3.2zm6.32.82h-1.5v3.5h-3.5v1.5h3.5v3.5h1.5v-3.5h3.5v-1.5h-3.5V6z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">C# Development</span>
                 </div>
 
-                <!-- Layout & Styling -->
-                <div class="glass-card p-8 rounded-3xl sm:col-span-2 lg:col-span-1 reveal-up">
-                    <div class="text-3xl text-pink-500 mb-6"><i class="fa-solid fa-palette"></i></div>
-                    <h3 class="text-xl font-bold mb-4 text-white">UI & Visual Design</h3>
-                    <ul class="space-y-3.5 text-sm text-slate-400">
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span> Tailwind CSS</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span> Bootstrap 5 / Icons</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span> HTML5 Canvas & SVG Assets</li>
-                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span> Offline asset orchestration</li>
-                    </ul>
+                <!-- .NET -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(99, 102, 241, 0.45);">
+                    <div class="skill-icon-wrapper text-indigo-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5h-2v-4H8.5v-2H11v-2.5h2V8.5h2.5v2H13v4.5z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">.NET 10 / ASP.NET</span>
+                </div>
+
+                <!-- SQL Server -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(239, 68, 68, 0.45);">
+                    <div class="skill-icon-wrapper text-red-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 4.02 2 6.5v11c0 2.48 4.48 4.5 10 4.5s10-2.02 10-4.5v-11C22 4.02 17.52 2 12 2zm0 3c4.97 0 8 1.5 8 1.5s-3.03 1.5-8 1.5-8-1.5-8-1.5 3.03-1.5 8-1.5zm0 13.5c-4.97 0-8-1.5-8-1.5v-2.18c1.84.97 4.74 1.68 8 1.68s6.16-.71 8-1.68V17s-3.03 1.5-8 1.5zm0-4.5c-4.97 0-8-1.5-8-1.5v-2.18c1.84.97 4.74 1.68 8 1.68s6.16-.71 8-1.68v2.18s-3.03 1.5-8 1.5z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">SQL Server & SSMS</span>
+                </div>
+
+                <!-- Supabase -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(16, 185, 129, 0.45);">
+                    <div class="skill-icon-wrapper text-emerald-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2L2 13h9v9l10-11h-9V2z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">Supabase / Postgres</span>
+                </div>
+
+                <!-- SignalR -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(249, 115, 22, 0.45);">
+                    <div class="skill-icon-wrapper text-orange-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">SignalR Real-Time</span>
+                </div>
+
+                <!-- Flutter / Dart -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(6, 182, 212, 0.45);">
+                    <div class="skill-icon-wrapper text-sky-400">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M14.314 0L2.3 12l3.6 3.6 12.015-12.014L14.314 0zm3.599 3.599L5.9 15.6l3.6 3.6L21.514 7.2l-3.6-3.601zM9.5 19.2l2.4 2.4 9.614-9.6L19.1 9.6 9.5 19.2z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">Flutter & Dart</span>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(234, 179, 8, 0.45);">
+                    <div class="skill-icon-wrapper text-yellow-400">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M3 3v18h18V3H3zm14.54 13.92c-.78 1.34-2.12 1.96-3.76 1.96-2.58 0-4.06-1.5-4.06-3.92v-.08c0-2.42 1.48-3.92 4.06-3.92 1.62 0 2.82.58 3.56 1.74l-2.04 1.2c-.44-.66-1.02-.94-1.62-.94-.88 0-1.44.62-1.44 1.74v.08c0 1.12.56 1.74 1.44 1.74.7 0 1.24-.34 1.72-1.02l2.14 1.26z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">JS & Web Dev</span>
+                </div>
+
+                <!-- HTML5 / CSS3 -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(59, 130, 246, 0.45);">
+                    <div class="skill-icon-wrapper text-blue-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2L2 22h20L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">UI / Tailwind CSS</span>
+                </div>
+
+                <!-- Git -->
+                <div class="skill-card reveal-up" style="--glow-clr: rgba(100, 116, 139, 0.45);">
+                    <div class="skill-icon-wrapper text-slate-500">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/>
+                        </svg>
+                    </div>
+                    <span class="skill-name">Version Control / Git</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Systems / Projects Showcase (Dynamic Apple-style slide horizontal) -->
-    <section id="projects" class="py-32 relative z-10 bg-black/80">
+    <!-- Systems / Projects Showcase -->
+    <section id="projects" class="py-32 relative z-10 bg-bgPrimary transition-colors duration-500">
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
                 <div>
                     <h3 class="text-pink-500 text-sm font-bold tracking-widest uppercase mb-4 code-font">03 // Systems</h3>
-                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white reveal-up">
-                        Featured Implementations.
+                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-textPrimary reveal-up">
+                        Featured Systems.
                     </h2>
                 </div>
-                <!-- Filtering tabs (Smooth transitions) -->
-                <div class="flex items-center gap-2 bg-white/5 p-1 rounded-full border border-white/10 text-sm reveal-up">
-                    <button class="project-tab px-6 py-2 rounded-full font-medium bg-white text-black transition-all" data-filter="all">All</button>
-                    <button class="project-tab px-6 py-2 rounded-full font-medium text-slate-400 hover:text-white transition-all" data-filter="dotnet">.NET</button>
-                    <button class="project-tab px-6 py-2 rounded-full font-medium text-slate-400 hover:text-white transition-all" data-filter="cpp">C++</button>
+                <!-- Filtering tabs -->
+                <div class="flex items-center gap-1.5 bg-bgSecondary/60 p-1 rounded-full border border-borderColor text-sm reveal-up">
+                    <button class="project-tab px-5 py-2 rounded-full font-medium bg-slate-900 text-white dark:bg-white dark:text-black transition-all" data-filter="all">All</button>
+                    <button class="project-tab px-5 py-2 rounded-full font-medium text-textSecondary hover:text-textPrimary transition-all" data-filter="dotnet">.NET</button>
+                    <button class="project-tab px-5 py-2 rounded-full font-medium text-textSecondary hover:text-textPrimary transition-all" data-filter="cpp">C++</button>
+                    <button class="project-tab px-5 py-2 rounded-full font-medium text-textSecondary hover:text-textPrimary transition-all" data-filter="web-mobile">Web & Mobile</button>
                 </div>
             </div>
 
-            <!-- Apple-Style Card Stack Grid -->
+            <!-- Apple-Style Project Grid: Cards styled like macOS Windows -->
             <div class="grid md:grid-cols-2 gap-8" id="projects-grid">
                 
                 <!-- LawFlow -->
-                <div class="project-card glass-card p-10 rounded-3xl flex flex-col justify-between h-[520px] hover:-translate-y-2 reveal-up" data-tags="dotnet">
-                    <div>
-                        <div class="flex items-center justify-between mb-8">
-                            <span class="text-[10px] font-mono tracking-widest uppercase bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1.5 rounded-full">Judicial Operations</span>
-                            <span class="text-amber-500 text-xs font-mono"><i class="fa-solid fa-star"></i> SaaS</span>
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="dotnet">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
                         </div>
-                        <h3 class="text-3xl font-extrabold text-white mb-4">⚖️ LawFlow</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            A smart judicial Case Management System integrating real-time calendars and hearings, legal filing document trails, and collaboration platforms built specifically for courtroom personnel.
-                        </p>
-                        <div class="space-y-2 border-l border-white/10 pl-4 py-1">
-                            <p class="text-xs text-slate-500 font-mono">CORE SCOPE:</p>
-                            <p class="text-xs text-slate-400">• Dynamic role dashboards: Judges, Lawyers, Clients, Police, and Clerks</p>
-                            <p class="text-xs text-slate-400">• Low-latency real-time collaboration with custom SignalR protocols</p>
-                        </div>
+                        <span class="mac-title">lawflow.app</span>
                     </div>
-                    <div class="flex flex-wrap gap-2 pt-6">
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Blazor Server</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">EF Core</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Supabase</span>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1.5 rounded-full">SaaS Platforms</span>
+                                <span class="text-amber-500 text-xs font-mono"><i class="fa-solid fa-star"></i> Featured</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">⚖️ LawFlow</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                A smart judicial Case Management System integrating real-time calendars, courtroom hearing schedules, and collaborative filing document trails.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-purple-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• Dynamic dashboards for Judges, Lawyers, and Clerks</p>
+                                <p class="text-xs text-textMuted">• Real-time notification syncing via SignalR hubs</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">Blazor</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">Postgres</span>
+                            </div>
+                            <a href="projects/lawflow.html" class="inline-flex items-center gap-1 text-xs font-bold text-purple-500 hover:text-purple-600 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 <!-- NexaLAN -->
-                <div class="project-card glass-card p-10 rounded-3xl flex flex-col justify-between h-[520px] hover:-translate-y-2 reveal-up" data-tags="dotnet">
-                    <div>
-                        <div class="flex items-center justify-between mb-8">
-                            <span class="text-[10px] font-mono tracking-widest uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1.5 rounded-full">Offline Hub</span>
-                            <span class="text-blue-400 text-xs font-mono"><i class="fa-solid fa-network-wired"></i> Local Server</span>
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="dotnet">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
                         </div>
-                        <h3 class="text-3xl font-extrabold text-white mb-4">💬 NexaLAN</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            An internal enterprise messaging and project collaboration dashboard styled after WhatsApp Desktop, running entirely within a Local Area Network (LAN) with absolutely zero external internet dependencies.
-                        </p>
-                        <div class="space-y-2 border-l border-white/10 pl-4 py-1">
-                            <p class="text-xs text-slate-500 font-mono">CORE SCOPE:</p>
-                            <p class="text-xs text-slate-400">• Live presence circuits & instant database synchronization over SignalR</p>
-                            <p class="text-xs text-slate-400">• Built-in simulation of Git repositories and version management logs</p>
-                        </div>
+                        <span class="mac-title">nexalan.net</span>
                     </div>
-                    <div class="flex flex-wrap gap-2 pt-6">
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">.NET 10</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">SQLite</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">SignalR Hubs</span>
-                    </div>
-                </div>
-
-                <!-- ALTIS -->
-                <div class="project-card glass-card p-10 rounded-3xl flex flex-col justify-between h-[520px] hover:-translate-y-2 reveal-up" data-tags="dotnet">
-                    <div>
-                        <div class="flex items-center justify-between mb-8">
-                            <span class="text-[10px] font-mono tracking-widest uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1.5 rounded-full">Relational Design</span>
-                            <span class="text-indigo-400 text-xs font-mono"><i class="fa-solid fa-database"></i> SSMS</span>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1.5 rounded-full">LAN Networking</span>
+                                <span class="text-blue-500 text-xs font-mono"><i class="fa-solid fa-network-wired"></i> Local Hub</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">💬 NexaLAN</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                An internal enterprise communication dashboard styled after WhatsApp Desktop, running fully within local networks with zero internet dependency.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-blue-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• Live presence sync & multi-room chat over LAN SignalR</p>
+                                <p class="text-xs text-textMuted">• Simulated Git repository commits for code progress logging</p>
+                            </div>
                         </div>
-                        <h3 class="text-3xl font-extrabold text-white mb-4">🏫 ALTIS Campus</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            AIR Learning & Training Information System: A university campus administration portal providing role-specific data engines for academic coordinators, teachers, and enrolled students.
-                        </p>
-                        <div class="space-y-2 border-l border-white/10 pl-4 py-1">
-                            <p class="text-xs text-slate-500 font-mono">CORE SCOPE:</p>
-                            <p class="text-xs text-slate-400">• Strict database constraints, recursive procedures, and cascading triggers</p>
-                            <p class="text-xs text-slate-400">• Seamless Visual Studio ASP.NET integration for core user allocations</p>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">.NET 10</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">SQLite</span>
+                            </div>
+                            <a href="projects/nexalan.html" class="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:text-blue-600 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
                         </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-6">
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">ASP.NET Core</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">SQL Server</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">EERD Design</span>
                     </div>
                 </div>
 
-                <!-- MAD Note Organizer -->
-                <div class="project-card glass-card p-10 rounded-3xl flex flex-col justify-between h-[520px] hover:-translate-y-2 reveal-up" data-tags="cpp">
-                    <div>
-                        <div class="flex items-center justify-between mb-8">
-                            <span class="text-[10px] font-mono tracking-widest uppercase bg-pink-500/10 text-pink-400 border border-pink-500/20 px-3 py-1.5 rounded-full">System Desktop CLI</span>
-                            <span class="text-pink-400 text-xs font-mono"><i class="fa-solid fa-microchip"></i> Memory Core</span>
+                <!-- ALTIS Campus -->
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="dotnet">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
                         </div>
-                        <h3 class="text-3xl font-extrabold text-white mb-4">📝 MAD Planner</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            A highly optimized planning and note manager built in native C++, leveraging rigorous OOP principles to maintain structured, memory-efficient data collections.
-                        </p>
-                        <div class="space-y-2 border-l border-white/10 pl-4 py-1">
-                            <p class="text-xs text-slate-500 font-mono">CORE SCOPE:</p>
-                            <p class="text-xs text-slate-400">• Rigid class hierarchy with polymorphic note types (Simple, ToDo, Project, Pin)</p>
-                            <p class="text-xs text-slate-400">• Highly secure locally compiled credential encryption modules</p>
+                        <span class="mac-title">altiscampus.edu</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1.5 rounded-full">Academic Admin</span>
+                                <span class="text-indigo-400 text-xs font-mono"><i class="fa-solid fa-database"></i> SQL Server</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">🏫 ALTIS Campus</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                The AIR Learning & Training Information System: a virtual campus admin portal providing role-specific dashboards for managing curriculum & courses.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-indigo-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• Intricate EERD constraints & stored procedures in SQL Server</p>
+                                <p class="text-xs text-textMuted">• Direct ASP.NET integration for core user administration</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">ASP.NET</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">SSMS SQL</span>
+                            </div>
+                            <a href="projects/altis.html" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-500 hover:text-indigo-600 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 pt-6">
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">C++</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">OOP Hierarchy</span>
-                        <span class="text-xs font-mono bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Manual Makefiles</span>
+                </div>
+
+                <!-- MAD Planner -->
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="cpp">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
+                        </div>
+                        <span class="mac-title">mad_planner.cpp</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-pink-500/10 text-pink-400 border border-pink-500/20 px-3 py-1.5 rounded-full">System Desktop CLI</span>
+                                <span class="text-pink-400 text-xs font-mono"><i class="fa-solid fa-microchip"></i> OOP Core</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">📝 MAD Planner</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                A highly optimized command-line planning and note-taking system built in native C++, utilizing secure local encryption hashes and polymorphism.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-pink-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• Hierarchical polymorphic notes (To-dos, Pins, Reminders)</p>
+                                <p class="text-xs text-textMuted">• Secure credential encryption protecting storage directories</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">C++</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">Makefiles</span>
+                            </div>
+                            <a href="projects/mad-planner.html" class="inline-flex items-center gap-1 text-xs font-bold text-pink-500 hover:text-pink-600 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Savour -->
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="web-mobile">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
+                        </div>
+                        <span class="mac-title">savour_app.dart</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 px-3 py-1.5 rounded-full">Mobile Design</span>
+                                <span class="text-cyan-500 text-xs font-mono"><i class="fa-solid fa-mobile-screen"></i> Flutter</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">🥑 Savour Recipe App</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                An AI-powered recipe application utilizing custom ingredients parsing, dietary planning modules, and a fully polished modern glassmorphism UI.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-cyan-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• LLM integrations converting loose ingredients lists into step recipes</p>
+                                <p class="text-xs text-textMuted">• High-performance responsive layouts for mobile and web screens</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">Flutter / Dart</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">AI APIs</span>
+                            </div>
+                            <a href="projects/savour.html" class="inline-flex items-center gap-1 text-xs font-bold text-cyan-500 hover:text-cyan-600 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CyberSecToolKit -->
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="web-mobile">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
+                        </div>
+                        <span class="mac-title">cyber_sec.js</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-3 py-1.5 rounded-full">Cybersecurity Tools</span>
+                                <span class="text-emerald-500 text-xs font-mono"><i class="fa-solid fa-shield"></i> Web Suite</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">🛡️ CyberSec Toolkit</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                A web-based security interface designed for Information Security studies, supporting symmetric/asymmetric cryptors and password testers.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-emerald-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• Direct browser-based simulation of AES and RSA key generations</p>
+                                <p class="text-xs text-textMuted">• Interactive local port scanners and password entropy calculators</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">JavaScript</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">Web Crypto</span>
+                            </div>
+                            <a href="projects/cybersec-toolkit.html" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-500 hover:text-emerald-600 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ONYXgames -->
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="web-mobile">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
+                        </div>
+                        <span class="mac-title">onyx_games.html</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 px-3 py-1.5 rounded-full">Creative Media</span>
+                                <span class="text-yellow-500 text-xs font-mono"><i class="fa-solid fa-gamepad"></i> Game Loops</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">🎮 ONYXgames Hub</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                An all-in-one gaming dashboard featuring custom arcade games and responsive game loops built as an AICT assignment under Mr. Junaid Nazar.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-yellow-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• Direct collision vector arithmetic on HTML5 canvases</p>
+                                <p class="text-xs text-textMuted">• Interactive frontend leaderboard saving local highest points</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">HTML5 Canvas</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">Vanilla JS</span>
+                            </div>
+                            <a href="projects/onyx-games.html" class="inline-flex items-center gap-1 text-xs font-bold text-yellow-500 hover:text-yellow-600 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Automotive car rental -->
+                <div class="project-card mac-window flex flex-col justify-between h-[520px] reveal-up" data-tags="cpp">
+                    <div class="mac-header">
+                        <div class="traffic-lights">
+                            <span class="traffic-light close"></span>
+                            <span class="traffic-light minimize"></span>
+                            <span class="traffic-light maximize"></span>
+                        </div>
+                        <span class="mac-title">automotive_rental.cpp</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] font-mono tracking-widest uppercase bg-teal-500/10 text-teal-400 border border-teal-500/20 px-3 py-1.5 rounded-full">Systems C++</span>
+                                <span class="text-teal-400 text-xs font-mono"><i class="fa-solid fa-car"></i> Rental CLI</span>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-textPrimary mb-4">🚗 Automobile System</h3>
+                            <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                                A console Automobile Management System designed for car rentals, catalog management, customer invoicing, and binary file logs.
+                            </p>
+                            <div class="space-y-2 border-l-2 border-teal-500/30 pl-4 py-1">
+                                <p class="text-xs text-textSecondary font-semibold font-mono">HIGHLIGHTS:</p>
+                                <p class="text-xs text-textMuted">• Local binary file streaming to load and save transactions</p>
+                                <p class="text-xs text-textMuted">• Strict validation check for booking date schedules & invoices</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-6 border-t border-borderColor">
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">C++ Core</span>
+                                <span class="text-[10px] font-mono bg-textPrimary/5 border border-borderColor px-2.5 py-1 rounded-full text-textSecondary">File Handling</span>
+                            </div>
+                            <a href="projects/automotive.html" class="inline-flex items-center gap-1 text-xs font-bold text-teal-400 hover:text-teal-500 font-mono transition-colors">
+                                Open Window <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -451,47 +679,47 @@
         </div>
     </section>
 
-    <!-- Connect Section (Cinematic Contact Form) -->
-    <section id="contact" class="py-32 relative z-10 bg-black/95">
+    <!-- Connect Section -->
+    <section id="contact" class="py-32 relative z-10 bg-bgPrimary transition-colors duration-500">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid lg:grid-cols-12 gap-16 items-center">
                 <div class="lg:col-span-5">
                     <h3 class="text-purple-500 text-sm font-bold tracking-widest uppercase mb-4 code-font">04 // Connect</h3>
-                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mb-6 reveal-up">
+                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-textPrimary mb-6 reveal-up">
                         Let's shape the future.
                     </h2>
-                    <p class="text-slate-400 leading-relaxed mb-10 reveal-up">
-                        I am always open to exploring full-stack engineering internships, research proposals, database design consulting, or architectural reviews. Send a message, and let's craft something amazing.
+                    <p class="text-textSecondary leading-relaxed mb-10 reveal-up">
+                        I am always open to exploring software engineering internships, backend development consultation, database structuring, or system audits. Let's build something exceptional.
                     </p>
                     
                     <div class="space-y-6 reveal-up">
                         <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-lg text-blue-400">
+                            <div class="w-12 h-12 rounded-full bg-textPrimary/5 border border-borderColor flex items-center justify-center text-lg text-blue-400">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs text-slate-500 uppercase tracking-wider">Direct Email</h4>
-                                <a href="mailto:hasbeejayleo@gmail.com" class="text-white hover:text-blue-400 transition-colors">hasbeejayleo@gmail.com</a>
+                                <h4 class="text-xs text-textMuted uppercase tracking-wider font-mono">Direct Email</h4>
+                                <a href="mailto:hasbeejayleo@gmail.com" class="text-textPrimary hover:text-blue-500 transition-colors">hasbeejayleo@gmail.com</a>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-lg text-purple-400">
+                            <div class="w-12 h-12 rounded-full bg-textPrimary/5 border border-borderColor flex items-center justify-center text-lg text-purple-400">
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs text-slate-500 uppercase tracking-wider">Professional Network</h4>
-                                <a href="https://linkedin.com/in/hasbeejay" target="_blank" class="text-white hover:text-purple-400 transition-colors">linkedin.com/in/hasbeejay</a>
+                                <h4 class="text-xs text-textMuted uppercase tracking-wider font-mono">Professional Network</h4>
+                                <a href="https://linkedin.com/in/hasbeejay" target="_blank" class="text-textPrimary hover:text-purple-500 transition-colors">linkedin.com/in/hasbeejay</a>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-lg text-emerald-400">
+                            <div class="w-12 h-12 rounded-full bg-textPrimary/5 border border-borderColor flex items-center justify-center text-lg text-emerald-400">
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs text-slate-500 uppercase tracking-wider">Location Base</h4>
-                                <span class="text-white">Islamabad, Pakistan</span>
+                                <h4 class="text-xs text-textMuted uppercase tracking-wider font-mono">Location Base</h4>
+                                <span class="text-textPrimary">Islamabad, Pakistan</span>
                             </div>
                         </div>
                     </div>
@@ -501,23 +729,23 @@
                     <form onsubmit="event.preventDefault(); alert('Demo Form Submission: Please message Haseeb at hasbeejayleo@gmail.com.');" class="glass-card p-10 rounded-3xl space-y-6">
                         <div class="grid sm:grid-cols-2 gap-6">
                             <div class="space-y-2">
-                                <label class="text-xs font-mono text-slate-400 uppercase tracking-widest">Full Name</label>
-                                <input type="text" placeholder="John Doe" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:bg-white/10 transition-all">
+                                <label class="text-xs font-mono text-textMuted uppercase tracking-widest">Full Name</label>
+                                <input type="text" placeholder="John Doe" required class="w-full bg-textPrimary/5 border border-borderColor rounded-2xl px-5 py-4 text-sm text-textPrimary placeholder-textMuted/60 focus:outline-none focus:border-purple-500 focus:bg-textPrimary/10 transition-all">
                             </div>
                             <div class="space-y-2">
-                                <label class="text-xs font-mono text-slate-400 uppercase tracking-widest">Email Address</label>
-                                <input type="email" placeholder="john@example.com" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:bg-white/10 transition-all">
+                                <label class="text-xs font-mono text-textMuted uppercase tracking-widest">Email Address</label>
+                                <input type="email" placeholder="john@example.com" required class="w-full bg-textPrimary/5 border border-borderColor rounded-2xl px-5 py-4 text-sm text-textPrimary placeholder-textMuted/60 focus:outline-none focus:border-purple-500 focus:bg-textPrimary/10 transition-all">
                             </div>
                         </div>
                         <div class="space-y-2">
-                            <label class="text-xs font-mono text-slate-400 uppercase tracking-widest">Subject</label>
-                            <input type="text" placeholder="Collaboration or opportunity" required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:bg-white/10 transition-all">
+                            <label class="text-xs font-mono text-textMuted uppercase tracking-widest">Subject</label>
+                            <input type="text" placeholder="Collaboration or opportunity" required class="w-full bg-textPrimary/5 border border-borderColor rounded-2xl px-5 py-4 text-sm text-textPrimary placeholder-textMuted/60 focus:outline-none focus:border-purple-500 focus:bg-textPrimary/10 transition-all">
                         </div>
                         <div class="space-y-2">
-                            <label class="text-xs font-mono text-slate-400 uppercase tracking-widest">Message</label>
-                            <textarea rows="4" placeholder="Type your details here..." required class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:bg-white/10 transition-all resize-none"></textarea>
+                            <label class="text-xs font-mono text-textMuted uppercase tracking-widest">Message</label>
+                            <textarea rows="4" placeholder="Type your details here..." required class="w-full bg-textPrimary/5 border border-borderColor rounded-2xl px-5 py-4 text-sm text-textPrimary placeholder-textMuted/60 focus:outline-none focus:border-purple-500 focus:bg-textPrimary/10 transition-all resize-none"></textarea>
                         </div>
-                        <button type="submit" class="w-full py-4 bg-white hover:bg-slate-200 text-black font-semibold rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-white/5">
+                        <button type="submit" class="w-full py-4 bg-textPrimary hover:opacity-90 text-bgPrimary font-semibold rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg">
                             <i class="fa-solid fa-paper-plane text-sm"></i> Connect Direct
                         </button>
                     </form>
@@ -527,267 +755,23 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-white/5 bg-black py-16 text-slate-600 text-sm relative z-10">
+    <footer class="border-t border-borderColor bg-bgSecondary py-16 text-textMuted text-sm relative z-10 transition-colors duration-500">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="flex items-center gap-2 font-mono text-slate-400 font-bold">
+            <div class="flex items-center gap-2 font-mono text-textSecondary font-bold">
                 <span class="text-blue-500">&lt;</span>
                 <span>hasbeejay</span>
                 <span class="text-purple-500">/&gt;</span>
             </div>
             <p class="text-center md:text-left">© 2026 Haseeb Jalil. Built with GSAP, Three.js, and <i class="fa-solid fa-heart text-red-600 animate-pulse"></i></p>
             <div class="flex gap-6 text-xl">
-                <a href="https://linkedin.com/in/hasbeejay" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/hasbeejay" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
-                <a href="mailto:hasbeejayleo@gmail.com" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://linkedin.com/in/hasbeejay" target="_blank" class="hover:text-textPrimary transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/hasbeejay" target="_blank" class="hover:text-textPrimary transition-colors"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:hasbeejayleo@gmail.com" class="hover:text-textPrimary transition-colors"><i class="fa-solid fa-envelope"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts (3D Scene + Apple Animations) -->
-    <script>
-        // Check loaded GSAP & ScrollTrigger
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Mobile Menu Toggle
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // 1. --- THREE.JS 3D SCENE SETUP ---
-        const container = document.getElementById('canvas-container');
-        const scene = new THREE.Scene();
-        
-        // Perspective Camera
-        const camera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 100);
-        camera.position.z = 8;
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        container.appendChild(renderer.domElement);
-
-        // Abstract Geometry representing "Haseeb's Core" (Torus Knot with low lines)
-        const geometry = new THREE.TorusKnotGeometry(1.6, 0.45, 120, 16);
-        
-        // Custom Shader/Wireframe Glowing Purple/Blue Material
-        const material = new THREE.MeshBasicMaterial({
-            color: 0x8B5CF6, // Purple glow
-            wireframe: true,
-            transparent: true,
-            opacity: 0.35
-        });
-
-        // Core mesh
-        const coreMesh = new THREE.Mesh(geometry, material);
-        scene.add(coreMesh);
-
-        // Add a secondary solid transparent dodecahedron inside the torus knot for complexity
-        const innerGeom = new THREE.DodecahedronGeometry(0.8, 1);
-        const innerMat = new THREE.MeshBasicMaterial({
-            color: 0x3B82F6, // Blue
-            wireframe: true,
-            transparent: true,
-            opacity: 0.2
-        });
-        const innerMesh = new THREE.Mesh(innerGeom, innerMat);
-        scene.add(innerMesh);
-
-        // Particle System Orbiting around the core (represented as floating ideas/codes)
-        const particleCount = 200;
-        const particlesGeometry = new THREE.BufferGeometry();
-        const positions = new Float32Array(particleCount * 3);
-
-        for (let i = 0; i < particleCount * 3; i += 3) {
-            positions[i] = (Math.random() - 0.5) * 12; // X
-            positions[i + 1] = (Math.random() - 0.5) * 12; // Y
-            positions[i + 2] = (Math.random() - 0.5) * 12; // Z
-        }
-
-        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        
-        const particlesMaterial = new THREE.PointsMaterial({
-            color: 0xffffff,
-            size: 0.045,
-            transparent: true,
-            opacity: 0.6
-        });
-
-        const starField = new THREE.Points(particlesGeometry, particlesMaterial);
-        scene.add(starField);
-
-        // Mouse Parallax movement tracking
-        let mouseX = 0, mouseY = 0;
-        let targetX = 0, targetY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = (e.clientX - window.innerWidth / 2) / 100;
-            mouseY = (e.clientY - window.innerHeight / 2) / 100;
-        });
-
-        // Handle window resizing
-        window.addEventListener('resize', () => {
-            camera.aspect = container.clientWidth / container.clientHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(container.clientWidth, container.clientHeight);
-        });
-
-        // Animation Loop
-        const clock = new THREE.Clock();
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            const elapsedTime = clock.getElapsedTime();
-
-            // Auto Rotations
-            coreMesh.rotation.y = elapsedTime * 0.15;
-            coreMesh.rotation.x = elapsedTime * 0.08;
-
-            innerMesh.rotation.y = -elapsedTime * 0.25;
-            innerMesh.rotation.x = -elapsedTime * 0.1;
-
-            starField.rotation.y = elapsedTime * 0.02;
-
-            // Smooth parallax movement tracking
-            targetX += (mouseX - targetX) * 0.05;
-            targetY += (mouseY - targetY) * 0.05;
-
-            coreMesh.position.x = targetX * 0.5;
-            coreMesh.position.y = -targetY * 0.5;
-
-            innerMesh.position.x = targetX * 0.5;
-            innerMesh.position.y = -targetY * 0.5;
-
-            renderer.render(scene, camera);
-        }
-
-        animate();
-
-
-        // 2. --- GSAP SCROLL-DRIVEN APPLE ANIMATIONS ---
-
-        // A. Global Page Progress Line
-        gsap.to("#progress-bar", {
-            width: "100%",
-            ease: "none",
-            scrollTrigger: {
-                trigger: "body",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 0.3
-            }
-        });
-
-        // B. Hero Entrance Animations
-        const heroTl = gsap.timeline();
-        heroTl.fromTo("#hero-title", 
-            { opacity: 0, y: 50 },
-            { opacity: 1, y: 0, duration: 1.2, ease: "power4.out" }
-        )
-        .fromTo("#hero-subtitle",
-            { opacity: 0, y: 30 },
-            { opacity: 1, y: 0, duration: 1, ease: "power3.out" },
-            "-=0.8"
-        )
-        .fromTo("#hero-cta",
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-            "-=0.6"
-        );
-
-        // C. Scroll-driven 3D Object manipulation (Apple hallmark)
-        // When user scrolls, shrink & translate 3D shape into background
-        gsap.to(coreMesh.scale, {
-            x: 0.55,
-            y: 0.55,
-            z: 0.55,
-            scrollTrigger: {
-                trigger: "#about",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.5
-            }
-        });
-
-        gsap.to(camera.position, {
-            z: 14, // push backward to feel deeper
-            scrollTrigger: {
-                trigger: "#skills",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1
-            }
-        });
-
-        // D. Fade & Slide Up standard elements on enter (ScrollTrigger)
-        const revealElements = document.querySelectorAll(".reveal-up");
-        revealElements.forEach(el => {
-            gsap.fromTo(el,
-                { opacity: 0, y: 50 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 1,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: el,
-                        start: "top 88%", // trigger slightly before entering viewport
-                        toggleActions: "play none none none"
-                    }
-                }
-            );
-        });
-
-        // E. Project filtering implementation with smooth transitions
-        const tabs = document.querySelectorAll('.project-tab');
-        const cards = document.querySelectorAll('.project-card');
-
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Active style class swapping
-                tabs.forEach(t => {
-                    t.classList.remove('bg-white', 'text-black');
-                    t.classList.add('text-slate-400');
-                });
-                tab.classList.add('bg-white', 'text-black');
-                tab.classList.remove('text-slate-400');
-
-                const filter = tab.dataset.filter;
-
-                // GSAP timeline to fade out, filter, and fade in cards
-                gsap.to(cards, {
-                    opacity: 0,
-                    scale: 0.95,
-                    duration: 0.3,
-                    onComplete: () => {
-                        cards.forEach(card => {
-                            if (filter === 'all' || card.dataset.tags === filter) {
-                                card.style.display = 'flex';
-                            } else {
-                                card.style.display = 'none';
-                            }
-                        });
-                        // Fade in filtered selection
-                        gsap.to(cards, {
-                            opacity: 1,
-                            scale: 1,
-                            duration: 0.4,
-                            stagger: 0.05,
-                            ease: "power2.out"
-                        });
-                    }
-                });
-            });
-        });
-    </script>
+    <!-- Core Main Script -->
+    <script src="js/main.js"></script>
 </body>
 </html>

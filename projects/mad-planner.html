@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haseeb Jalil | MAD Planner Project Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bgPrimary: 'var(--bg-primary)',
+                        bgSecondary: 'var(--bg-secondary)',
+                        textPrimary: 'var(--text-primary)',
+                        textSecondary: 'var(--text-secondary)',
+                        textMuted: 'var(--text-muted)',
+                        borderColor: 'var(--border-color)',
+                        apple: {
+                            blue: '#0071E3',
+                            purple: '#8624E1',
+                            neonPurple: '#A855F7',
+                            neonBlue: '#3B82F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['var(--font-sans)', 'sans-serif'],
+                        mono: ['var(--font-mono)', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-bgPrimary text-textPrimary selection:bg-purple-500/30 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 transition-colors duration-500">
+    <div id="canvas-container" class="fixed inset-0 w-full h-full"></div>
+
+    <div class="w-full max-w-5xl mac-window relative z-10 flex flex-col h-[90vh] sm:h-[80vh]">
+        <div class="mac-header border-b border-borderColor">
+            <div class="traffic-lights">
+                <a href="../index.html" class="traffic-light close" title="Close Window (Go Back)"></a>
+                <span class="traffic-light minimize"></span>
+                <span class="traffic-light maximize"></span>
+            </div>
+            <span class="mac-title">mad_planner_spec.html</span>
+            
+            <div class="absolute right-4 flex items-center gap-4">
+                <button id="theme-toggle-btn"
+                        aria-label="Toggle light / dark theme"
+                        style="width:52px;height:28px;border-radius:999px;border:1.5px solid rgba(128,128,128,0.3);background:rgba(128,128,128,0.15);position:relative;cursor:pointer;flex-shrink:0;transition:background 0.3s;">
+                    <span class="switch-knob"
+                          style="width:22px;height:22px;border-radius:50%;background:#a855f7;position:absolute;top:2px;left:2px;display:flex;align-items:center;justify-content:center;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);">
+                        <i class="fa-solid fa-moon" style="font-size:10px;color:#fff;"></i>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex flex-1 overflow-hidden flex-col md:flex-row">
+            <div class="w-full md:w-60 bg-textPrimary/[0.01] border-b md:border-b-0 md:border-r border-borderColor p-4 flex flex-row md:flex-col gap-1 shrink-0 overflow-x-auto md:overflow-x-visible md:overflow-y-auto">
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-purple-500 bg-textPrimary/[0.04]" data-tab="overview">
+                    <i class="fa-solid fa-circle-info w-4"></i> Overview
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="tech">
+                    <i class="fa-solid fa-microchip w-4"></i> Tech Stack
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="oop">
+                    <i class="fa-solid fa-code-branch w-4"></i> OOP Hierarchy
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="code">
+                    <i class="fa-solid fa-terminal w-4"></i> Git Logs
+                </button>
+                
+                <a href="../index.html" class="hidden md:flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-textSecondary hover:text-textPrimary transition-all mt-auto border-t border-borderColor pt-4">
+                    <i class="fa-solid fa-house"></i> Return Home
+                </a>
+            </div>
+
+            <div class="flex-1 p-6 md:p-10 overflow-y-auto bg-bgSecondary/10">
+                <!-- Tab: Overview -->
+                <div id="tab-overview" class="tab-content space-y-6">
+                    <div>
+                        <span class="text-xs font-mono text-purple-500 uppercase tracking-widest">C++ Core System</span>
+                        <h2 class="text-4xl font-extrabold tracking-tight text-textPrimary mt-1">📝 MAD Planner CLI</h2>
+                    </div>
+                    <p class="text-textSecondary leading-relaxed">
+                        MAD (Mind and Dots) is a modular, Notion-style planning and note-taking console application engineered in native C++. It compiles locally and organizes user databases into structured files. It features secure credentials hashing and note groupings.
+                    </p>
+                    <div class="p-5 rounded-2xl border border-borderColor bg-textPrimary/[0.01] space-y-2 text-xs text-textSecondary">
+                        <p class="text-textPrimary font-semibold">FEATURES AT A GLANCE:</p>
+                        <p>• Console-based interactive menu with custom screen-clearing redraw frames.</p>
+                        <p>• Categorization into sub-notes: simple texts, checklists, pins, and milestones.</p>
+                    </div>
+                </div>
+
+                <!-- Tab: Tech Stack -->
+                <div id="tab-tech" class="tab-content hidden space-y-6">
+                    <h3 class="text-2xl font-bold text-textPrimary">Technology Stack</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <div class="text-xl text-pink-500 mt-1"><i class="fa-solid fa-microchip"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-textPrimary">Native C++ (C++17 standard)</h4>
+                                <p class="text-xs text-textSecondary mt-1">Engineered utilizing standard template libraries (STL) vectors, maps, and input-output streams for efficient memory footprints.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <div class="text-xl text-pink-500 mt-1"><i class="fa-solid fa-gears"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-textPrimary">Manual Makefile Compilation</h4>
+                                <p class="text-xs text-textSecondary mt-1">Custom system makefiles tracking target dependencies and object code outputs, optimizing build times.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: OOP Hierarchy -->
+                <div id="tab-oop" class="tab-content hidden space-y-6">
+                    <h3 class="text-2xl font-bold text-textPrimary">OOP Hierarchy & Polymorphism</h3>
+                    <p class="text-textSecondary leading-relaxed text-sm">
+                        MAD leverages pure object-oriented paradigms. A base `Note` abstract class defines the layout, which is inherited by polymorphic children:
+                    </p>
+                    <div class="p-6 rounded-2xl border border-borderColor bg-textPrimary/[0.02] font-mono text-xs space-y-4 text-textSecondary">
+                        <div class="text-pink-400 font-bold">abstract class Note { ... };</div>
+                        
+                        <div class="pl-4"><span class="text-textPrimary">class SimpleNote : public Note</span> - Single string payload for generic quick thoughts.</div>
+                        <div class="pl-4"><span class="text-textPrimary">class TodoNote : public Note</span> - Maps checkbox lists with completion markers.</div>
+                        <div class="pl-4"><span class="text-textPrimary">class ProjectNote : public Note</span> - Houses multi-step milestones and deadlines.</div>
+                        
+                        <p class="text-xs text-textMuted border-t border-borderColor pt-4 mt-2">
+                            Polymorphic lists are stored via `std::vector<std::unique_ptr<Note>>` allowing dynamic object execution.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab: Code -->
+                <div id="tab-code" class="tab-content hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-textPrimary">Simulated Git Logs</h3>
+                        <span class="text-xs font-mono text-textMuted">Branch: main</span>
+                    </div>
+                    <div class="space-y-4 font-mono text-xs text-textSecondary">
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.02]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-pink-500 font-bold">commit e180adbc</span>
+                                <span class="text-textMuted">2026-06-11</span>
+                            </div>
+                            <p class="text-textPrimary font-semibold">feat: integrate file database encryption</p>
+                            <p class="text-textMuted mt-1">Added custom secure key hashing methods to save credentials to local filesystem files.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.02]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-pink-500 font-bold">commit 02fac912</span>
+                                <span class="text-textMuted">2026-06-03</span>
+                            </div>
+                            <p class="text-textPrimary font-semibold">feat: implement abstract Note interfaces</p>
+                            <p class="text-textMuted mt-1">Configured polymorphic pointer vectors and virtual class constructors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('text-purple-500', 'bg-textPrimary/[0.04]');
+                        t.classList.add('text-textSecondary', 'hover:text-textPrimary', 'hover:bg-textPrimary/[0.02]');
+                    });
+                    tab.classList.add('text-purple-500', 'bg-textPrimary/[0.04]');
+                    tab.classList.remove('text-textSecondary', 'hover:text-textPrimary', 'hover:bg-textPrimary/[0.02]');
+
+                    contents.forEach(c => c.classList.add('hidden'));
+                    document.getElementById(`tab-${tab.dataset.tab}`).classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

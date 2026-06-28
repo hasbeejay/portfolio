@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haseeb Jalil | Automobile System Project Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bgPrimary: 'var(--bg-primary)',
+                        bgSecondary: 'var(--bg-secondary)',
+                        textPrimary: 'var(--text-primary)',
+                        textSecondary: 'var(--text-secondary)',
+                        textMuted: 'var(--text-muted)',
+                        borderColor: 'var(--border-color)',
+                        apple: {
+                            blue: '#0071E3',
+                            purple: '#8624E1',
+                            neonPurple: '#A855F7',
+                            neonBlue: '#3B82F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['var(--font-sans)', 'sans-serif'],
+                        mono: ['var(--font-mono)', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-bgPrimary text-textPrimary selection:bg-purple-500/30 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 transition-colors duration-500">
+    <div id="canvas-container" class="fixed inset-0 w-full h-full"></div>
+
+    <div class="w-full max-w-5xl mac-window relative z-10 flex flex-col h-[90vh] sm:h-[80vh]">
+        <div class="mac-header border-b border-borderColor">
+            <div class="traffic-lights">
+                <a href="../index.html" class="traffic-light close" title="Close Window (Go Back)"></a>
+                <span class="traffic-light minimize"></span>
+                <span class="traffic-light maximize"></span>
+            </div>
+            <span class="mac-title">automotive_system.html</span>
+            
+            <div class="absolute right-4 flex items-center gap-4">
+                <button id="theme-toggle-btn"
+                        aria-label="Toggle light / dark theme"
+                        style="width:52px;height:28px;border-radius:999px;border:1.5px solid rgba(128,128,128,0.3);background:rgba(128,128,128,0.15);position:relative;cursor:pointer;flex-shrink:0;transition:background 0.3s;">
+                    <span class="switch-knob"
+                          style="width:22px;height:22px;border-radius:50%;background:#a855f7;position:absolute;top:2px;left:2px;display:flex;align-items:center;justify-content:center;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);">
+                        <i class="fa-solid fa-moon" style="font-size:10px;color:#fff;"></i>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex flex-1 overflow-hidden flex-col md:flex-row">
+            <div class="w-full md:w-60 bg-textPrimary/[0.01] border-b md:border-b-0 md:border-r border-borderColor p-4 flex flex-row md:flex-col gap-1 shrink-0 overflow-x-auto md:overflow-x-visible md:overflow-y-auto">
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-purple-500 bg-textPrimary/[0.04]" data-tab="overview">
+                    <i class="fa-solid fa-circle-info w-4"></i> Overview
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="tech">
+                    <i class="fa-solid fa-microchip w-4"></i> Tech Stack
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="flow">
+                    <i class="fa-solid fa-code-commit w-4"></i> Program Flow
+                </button>
+                <button class="tab-btn text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition-all text-textSecondary hover:text-textPrimary hover:bg-textPrimary/[0.02]" data-tab="code">
+                    <i class="fa-solid fa-terminal w-4"></i> Git Logs
+                </button>
+                
+                <a href="../index.html" class="hidden md:flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-textSecondary hover:text-textPrimary transition-all mt-auto border-t border-borderColor pt-4">
+                    <i class="fa-solid fa-house"></i> Return Home
+                </a>
+            </div>
+
+            <div class="flex-1 p-6 md:p-10 overflow-y-auto bg-bgSecondary/10">
+                <!-- Tab: Overview -->
+                <div id="tab-overview" class="tab-content space-y-6">
+                    <div>
+                        <span class="text-xs font-mono text-purple-500 uppercase tracking-widest">Programming Fundamentals Lab</span>
+                        <h2 class="text-4xl font-extrabold tracking-tight text-textPrimary mt-1">🚗 Automobile System CLI</h2>
+                    </div>
+                    <p class="text-textSecondary leading-relaxed">
+                        Built as a final semester project for the Programming Fundamentals Lab, this C++ console-based Automobile Management System tracks car rentals, updates inventories, registers customer records, and generates formatted invoices.
+                    </p>
+                    <div class="p-5 rounded-2xl border border-borderColor bg-textPrimary/[0.01]">
+                        <h4 class="font-bold text-textPrimary mb-2">Academic Goals achieved</h4>
+                        <p class="text-xs text-textSecondary leading-relaxed">
+                            Focused on validating variables, implementing proper structures and file handling parameters to load and output active records without memory leaks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab: Tech Stack -->
+                <div id="tab-tech" class="tab-content hidden space-y-6">
+                    <h3 class="text-2xl font-bold text-textPrimary">Technology Stack</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <div class="text-xl text-teal-400 mt-1"><i class="fa-solid fa-circle-nodes"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-textPrimary">C++ Standard Input/Output File Streams</h4>
+                                <p class="text-xs text-textSecondary mt-1">Uses `std::ifstream` and `std::ofstream` to read/write car statuses and billing history logs to binary files.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl border border-borderColor bg-textPrimary/[0.01]">
+                            <div class="text-xl text-teal-400 mt-1"><i class="fa-solid fa-cubes"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-textPrimary">Data Structures & Vectors</h4>
+                                <p class="text-xs text-textSecondary mt-1">Encapsulates variables inside custom structures (`Car`, `Customer`, `Booking`) to process user selections cleanly in memory.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Program Flow -->
+                <div id="tab-flow" class="tab-content hidden space-y-6">
+                    <h3 class="text-2xl font-bold text-textPrimary">Functional Workflow</h3>
+                    <div class="p-6 rounded-2xl border border-borderColor bg-textPrimary/[0.02] font-mono text-xs space-y-4 text-textSecondary">
+                        <div><strong class="text-teal-400">1. Initialization:</strong> Reads file databases to populate active car list vector vectors.</div>
+                        <div><strong class="text-teal-400">2. Customer Check:</strong> Queries records or registers details.</div>
+                        <div><strong class="text-teal-400">3. Booking validation:</strong> Checks dates conflict maps to ensure the vehicle is open.</div>
+                        <div><strong class="text-teal-400">4. Receipt Output:</strong> Calculates base rental rates and taxes, exporting a formatted receipt file.</div>
+                    </div>
+                </div>
+
+                <!-- Tab: Code -->
+                <div id="tab-code" class="tab-content hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-textPrimary">Simulated Git Logs</h3>
+                        <span class="text-xs font-mono text-textMuted">Branch: main</span>
+                    </div>
+                    <div class="space-y-4 font-mono text-xs text-textSecondary">
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.02]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-teal-400 font-bold">commit a72b9301</span>
+                                <span class="text-textMuted">2026-06-16</span>
+                            </div>
+                            <p class="text-textPrimary font-semibold">feat: integrate file handling stream utilities</p>
+                            <p class="text-textMuted mt-1">Added methods to load and save structures directly to text databases on startup.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-borderColor bg-textPrimary/[0.02]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-teal-400 font-bold">commit 02fabca1</span>
+                                <span class="text-textMuted">2026-06-02</span>
+                            </div>
+                            <p class="text-textPrimary font-semibold">init: map CLI structures and input controllers</p>
+                            <p class="text-textMuted mt-1">Designed structural loops for cars catalog, invoicing checks, and menu routes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('text-purple-500', 'bg-textPrimary/[0.04]');
+                        t.classList.add('text-textSecondary', 'hover:text-textPrimary', 'hover:bg-textPrimary/[0.02]');
+                    });
+                    tab.classList.add('text-purple-500', 'bg-textPrimary/[0.04]');
+                    tab.classList.remove('text-textSecondary', 'hover:text-textPrimary', 'hover:bg-textPrimary/[0.02]');
+
+                    contents.forEach(c => c.classList.add('hidden'));
+                    document.getElementById(`tab-${tab.dataset.tab}`).classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
